@@ -1,22 +1,69 @@
 @import url("https://fonts.googleapis.com/css2?family=Boldonse&family=Raleway:ital,wght@0,100..900;1,100..900&family=Rye&display=swap");
-*{
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+:root {
+  --max-width: 1200px;
+  --gap: 30px;
+  --accent: #cc5500;
+  --bg: #07080c;
 }
 body {
   background-color: black;
   width: 100%;
 }
+
 #Main {
-  background-image: url("./assets/WelderWorking.png");
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+    url("./assets/FrontPage.png");
   min-height: 100vh;
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
   padding: 30px 30px 30px 30px;
 }
 .logo {
   width: 120px;
   height: 120px;
+}
+#plansandServicelink {
+  display: inline-block;
+  font-size: 20px;
+  color: white;
+  font-family: "Boldonse", system-ui;
+  text-decoration: none;
+  position: relative;
+  z-index: 1;
+}
+.plans-link-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.Overline {
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 0;
+  height: 5px;
+  background-color: white;
+  transition: width 0.35s ease;
+}
+.plans-link-wrapper:hover .Overline {
+  width: 100%;
+}
+header {
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 600px;
+  position: relative;
 }
 .Title {
   color: white;
@@ -163,7 +210,7 @@ body {
   font-size: 40px;
   font-weight: 400;
   text-align: center;
-  margin-top: 300px;
+  margin-top: 0;
 }
 .modal-content ul {
   font-family: "Raleway", sans-serif;
@@ -265,7 +312,132 @@ footer p {
   max-width: 100%;
   height: auto;
 }
-
+.plans {
+  display: flex;
+  justify-content: center;
+  gap: 100px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+.typeofwork {
+  color: white;
+  font-size: 20px;
+  text-align: center;
+  font-family: "raleway", sans-serif;
+}
+.TitlePlans {
+  font-size: 25px;
+  font-family: "boldonse", system-ui;
+  color: white;
+}
+.PlansType {
+  color: white;
+  font-size: 30px;
+  font-family: "boldonse", system-ui;
+}
+.Listservice {
+  color: white;
+  font-family: "raleway", sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  margin-top: 10px;
+  list-style: none;
+}
+.plan-price {
+  color: white;
+  font-family: "raleway", sans-serif;
+  font-weight: 400;
+  font-size: 40px;
+}
+.plan-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 25%;
+  height: 500px;
+  border-radius: 20px;
+  gap: 20px;
+  background: #07080c;
+  background: linear-gradient(
+    162deg,
+    rgba(7, 8, 12, 1) 46%,
+    rgba(48, 30, 151, 1) 84%
+  );
+  position: relative;
+}
+.Button_choose_plans {
+  width: 200px;
+  height: 50px;
+  border-radius: 20px;
+  border: none;
+  background-color: #cc5500;
+  color: white;
+  font-family: "raleway", sans-serif;
+  font-size: 20px;
+  cursor: pointer;
+}
+.LinkBookService {
+  position: absolute;
+  bottom: 20px;
+}
+.InfoPrice {
+  text-align: center;
+  color: white;
+  font-size: 20px;
+  font-family: "raleway", sans-serif;
+  font-weight: 400;
+}
+.FormBookService {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 100px;
+}
+.inputbookservice {
+  width: 500px;
+  height: 20px;
+  outline: none;
+  border: none;
+  border-radius: 10px;
+  font-family: "raleway", sans-serif;
+  font-size: 15px;
+  padding: 20px;
+}
+#selectbookservice {
+  width: 500px;
+  height: 50px;
+  border: none;
+  outline: none;
+  border-radius: 20px;
+  font-family: "raleway", sans-serif;
+  font-size: 15px;
+}
+.ButtonsubmitService {
+  width: 200px;
+  height: 40px;
+  border-radius: 20px;
+  border: none;
+  font-family: "raleway", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: white;
+  background-color: #cc5500;
+  cursor: pointer;
+}
+#inputdescriptionbook {
+  width: 500px;
+  height: 300px;
+  outline: none;
+  border: none;
+  resize: none;
+  font-family: "raleway", sans-serif;
+  font-size: 15px;
+  border-radius: 10px;
+  padding: 20px;
+}
 @media (max-width: 1024px) {
   #Main {
     padding: 32px 24px 48px;
@@ -332,6 +504,12 @@ footer p {
     gap: 20px;
   }
 
+  header {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 100px;
+  }
+
   footer {
     flex-direction: column;
     align-items: center;
@@ -362,4 +540,16 @@ footer p {
     width: 44px;
     height: 44px;
   }
+  .plans{
+    flex-direction: column;
+    align-items: center;
+  }
+  .plan-card{
+    width: 80%;
+    height: 600px;
+  }
+  #selectbookservice{
+    width: 400px;
+  }
+ 
 }
